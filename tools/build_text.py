@@ -69,7 +69,7 @@ def main():
     dr=sorted(set(K)-tset); lim=0
     for a in dr:
         e=min([x for x in dr if x>a]+[0xefa1]); t=K[a]; assert len(t)==2 or a==0xef98,hex(a)
-        b=o[a:a+2]+b''.join((bytes([X(s)]) +enc(s,C) if s else b'\0')+b'\0' for s in t)
+        b=o[a:a+2]+b''.join((bytes([X(s)]) +enc(s,C) if s else b'\0')+b'\0' for s in t)+b'\0'      # ★끝에 0 하나 더: 다음 줄 자리값 0 이어야 게임이 멈춤
         # 원문 줄 수 확인
         if len(b)>e-a:   # 넘치면 빈 구역(짝수 자리)으로 옮기고 참조를 고침
             z=zones[1]; q=z[0]+(z[0]&1); assert q+len(b)<=z[1] and a in R,(hex(a),len(b),e-a,t); d[q:q+len(b)]=b; z[0]=q+len(b)
